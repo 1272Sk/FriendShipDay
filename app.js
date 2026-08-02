@@ -93,16 +93,38 @@ document.addEventListener("DOMContentLoaded", () => {
   attachEventListeners();
 });
 
-// Parse custom link parameter (Base64 JSON encoded data in URL ?data=...)
+// Helper to get clean base URL without existing query params or hashes (handles file:// as well)
+function getCurrentBaseUrl() {
+  if (window.location.origin && window.location.origin !== "null") {
+    return window.location.origin + window.location.pathname;
+  }
+  return window.location.href.split('?')[0].split('#')[0];
+}
+
+// Parse custom link parameter (Base64 JSON encoded data in URL ?data=... or #data=...)
 function parseUrlData() {
   const urlParams = new URLSearchParams(window.location.search);
-  const dataParam = urlParams.get("data") || window.location.hash.replace("#data=", "");
+  let dataParam = urlParams.get("data");
+
+  if (!dataParam && window.location.hash) {
+    const hashMatch = window.location.hash.match(/data=([^&]+)/);
+    if (hashMatch) {
+      dataParam = hashMatch[1];
+    }
+  }
+
   if (dataParam) {
     try {
-      const decoded = JSON.parse(decodeURIComponent(escape(atob(dataParam))));
-      appData = { ...appData, ...decoded };
+      let cleaned = decodeURIComponent(dataParam);
+      // Replace spaces back to '+' in case URLSearchParams parsed '+' as space
+      cleaned = cleaned.replace(/ /g, "+");
+      const decodedStr = decodeURIComponent(escape(atob(cleaned)));
+      const decoded = JSON.parse(decodedStr);
+      if (decoded && typeof decoded === "object") {
+        appData = { ...appData, ...decoded };
+      }
     } catch (e) {
-      console.log("Using default card data");
+      console.warn("Could not parse URL data parameter, falling back to default:", e);
     }
   }
 }
@@ -522,12 +544,22 @@ function attachEventListeners() {
 
     renderUi(); // Update live cards immediately
 
-    const customData = { sender, recipient, years, vibe, letter, cards: appData.cards };
-    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(customData))));
+    const customData = { sender, recipient, years: appData.years, vibe, letter, cards: appData.cards };
+    
+    // Safely encode Base64 and URL encode so '+' and '/' characters are preserved in URL query string
+    const rawBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(customData))));
+    const encoded = encodeURIComponent(rawBase64);
 
-    const fullUrl = `${window.location.origin}${window.location.pathname}?data=${encoded}`;
+    const baseUrl = getCurrentBaseUrl();
+    const fullUrl = `${baseUrl}?data=${encoded}`;
 
     document.getElementById("generatedUrlInput").value = fullUrl;
+    
+    const testLinkBtn = document.getElementById("testLinkBtn");
+    if (testLinkBtn) {
+      testLinkBtn.href = fullUrl;
+    }
+
     document.getElementById("shareResultBox").style.display = "flex";
 
     if (navigator.clipboard) {

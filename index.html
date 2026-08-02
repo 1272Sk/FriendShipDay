@@ -347,7 +347,12 @@
         <!-- Share Output Container -->
         <div id="shareResultBox" class="share-link-box" style="display: none; margin-top: 16px; flex-wrap: wrap; gap: 10px;">
           <input type="text" id="generatedUrlInput" class="share-input" readonly>
-          <button id="copyUrlBtn" type="button" class="nav-btn btn-accent">Copy</button>
+          <button id="copyUrlBtn" type="button" class="nav-btn btn-accent">
+            <i class="fa-solid fa-copy"></i> Copy Link
+          </button>
+          <a id="testLinkBtn" href="#" target="_blank" class="nav-btn" style="background: var(--accent-purple); color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open & Test Link
+          </a>
           <button id="creatorWaBtn" type="button" class="nav-btn" style="background: #25D366; border: none; color: white;">
             <i class="fa-brands fa-whatsapp"></i> Send via WhatsApp
           </button>
