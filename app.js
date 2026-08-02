@@ -97,8 +97,8 @@ let appData = {
   ]
 };
 
-// Helper to compress uploaded image files to lightweight Data URLs
-function compressImageFile(file, maxDim = 240, quality = 0.5) {
+// Helper to compress uploaded image files to ultra-lightweight Data URLs
+function compressImageFile(file, maxDim = 140, quality = 0.4) {
   return new Promise((resolve) => {
     if (!file) return resolve(null);
     const reader = new FileReader();
@@ -152,22 +152,30 @@ function getCurrentBaseUrl() {
   return window.location.href.split('?')[0].split('#')[0];
 }
 
-// Parse custom link parameter (Base64 JSON encoded data in URL ?data=... or #data=...)
+// Parse custom link parameter (Base64 JSON encoded data in URL #data=... or ?data=...)
 function parseUrlData() {
-  const urlParams = new URLSearchParams(window.location.search);
-  let dataParam = urlParams.get("data");
+  let dataParam = null;
 
-  if (!dataParam && window.location.hash) {
+  // 1. Prioritize Hash Fragment #data=... (client-side only, avoids HTTP 431 header limits)
+  if (window.location.hash) {
     const hashMatch = window.location.hash.match(/data=([^&]+)/);
     if (hashMatch) {
       dataParam = hashMatch[1];
+    } else {
+      dataParam = window.location.hash.replace(/^#data=|^#/, "");
     }
+  }
+
+  // 2. Fallback check window.location.search (?data=...)
+  if (!dataParam && window.location.search) {
+    const urlParams = new URLSearchParams(window.location.search);
+    dataParam = urlParams.get("data");
   }
 
   if (dataParam) {
     try {
       let cleaned = decodeURIComponent(dataParam);
-      // Replace spaces back to '+' in case URLSearchParams parsed '+' as space
+      // Replace spaces back to '+' in case URL parser unescaped '+' as space
       cleaned = cleaned.replace(/ /g, "+");
       const decodedStr = decodeURIComponent(escape(atob(cleaned)));
       const decoded = JSON.parse(decodedStr);
@@ -746,7 +754,8 @@ function attachEventListeners() {
       const encoded = encodeURIComponent(rawBase64);
 
       const baseUrl = getCurrentBaseUrl();
-      const fullUrl = `${baseUrl}?data=${encoded}`;
+      // Using #data= hash fragment prevents HTTP Error 431 (Request Header Fields Too Large)
+      const fullUrl = `${baseUrl}#data=${encoded}`;
 
       document.getElementById("generatedUrlInput").value = fullUrl;
 
