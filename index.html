@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>A Tiny Corner Of The Internet Made Just For You 💖 | Friendship Day Experience</title>
+
+  <!-- SEO & Social Tags -->
+  <meta name="description"
+    content="Send a personalized interactive Friendship Day surprise link! Includes Museum of Us, DO-NOT-PRESS emergency button, swipeable memory deck, sealed handwritten letter, and Friendship Renewal Agreement certificate.">
+  <meta property="og:title" content="Virtual Friendship Day Interactive Surprise Card 💖">
+  <meta property="og:description"
+    content="A tiny place on the internet made just for your best friend - photos, memory deck, handwritten letter & contract seal!">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Serif+Display:ital@0;1&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Floating Background Sparkle Particle Canvas -->
+  <canvas id="sparkleCanvas"></canvas>
+
+  <!-- Siren Red/Gold Flash Overlay -->
+  <div id="sirenOverlay" class="siren-overlay"></div>
+
+  <!-- Top Floating Navbar -->
+  <nav class="top-navbar">
+    <a href="#" class="nav-brand" id="brandTitle">
+      <span class="gift-heart">💝</span> Echoes of Us
+    </a>
+    <div class="nav-controls">
+      <!-- Language Selector Widget -->
+      <select id="langSelect" class="lang-select">
+        <option value="en">🌐 English</option>
+        <option value="hi">🇮🇳 Hinglish</option>
+        <option value="es">🇪🇸 Español</option>
+      </select>
+      <!-- Sound FX Toggle Button -->
+      <button id="soundToggleBtn" class="nav-btn">
+        <i class="fa-solid fa-volume-high"></i> <span id="soundLabel">Sound ON</span>
+      </button>
+      <!-- Creator Studio Modal Trigger -->
+      <button id="openCreatorBtn" class="nav-btn btn-accent">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> <span id="createYoursLabel">Create Yours</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Experience Container -->
+  <main class="app-container">
+
+    <!-- HERO SECTION: Welcome & Countdown -->
+    <section class="chapter-section hero-card" id="heroSection">
+      <div class="friendship-badge-floating" id="heroEmoji">✨ 👯‍♂️ ✨</div>
+      <div class="section-badge" id="heroBadge">Virtual Friendship Day Experience</div>
+      <h1 class="hero-names" id="heroNamesHeading">A Tiny Corner Of The Internet Made Just For You 💖</h1>
+      <div class="vibe-pill" id="heroVibePill">✨ Vibe: A Bond That Never Breaks.</div>
+
+      <p class="section-subtitle" id="heroSubtitle">
+        Welcome to your exclusive Friendship Day interactive memory hub! Scroll down to unfold your surprise journey...
+      </p>
+
+      <!-- Friendship Day Live Countdown -->
+      <div class="countdown-grid">
+        <div class="countdown-box">
+          <div class="countdown-number" id="cdDays">00</div>
+          <div class="countdown-label" id="lblDays">Days</div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-number" id="cdHours">00</div>
+          <div class="countdown-label" id="lblHours">Hours</div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-number" id="cdMins">00</div>
+          <div class="countdown-label" id="lblMins">Mins</div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-number" id="cdSecs">00</div>
+          <div class="countdown-label" id="lblSecs">Secs</div>
+        </div>
+      </div>
+
+      <button id="startExperienceBtn" class="cta-button">
+        <i class="fa-solid fa-play"></i> <span id="unfoldLabel">Unfold Surprise Journey</span>
+      </button>
+    </section>
+
+    <!-- CHAPTER 1: Museum of Us -->
+    <section class="chapter-section" id="museumSection">
+      <div class="section-badge" id="ch1Badge">Chapter 1</div>
+      <h2 class="section-title" id="ch1Title">🏛️ The Museum of Us</h2>
+      <p class="section-subtitle" id="ch1Sub">
+        Curated core memories, ridiculous moments, and certified milestones of our friendship archive!
+      </p>
+
+      <!-- Polaroid Memory Gallery -->
+      <div class="polaroid-gallery" id="polaroidGallery">
+        <div class="polaroid-card" style="--rot: -2deg;">
+          <img src="assets/photo1.jpg" alt="Memory 1" class="polaroid-img">
+          <div class="polaroid-caption" id="cap1">First Concert Together 🎤</div>
+        </div>
+        <div class="polaroid-card" style="--rot: 3deg;">
+          <img src="assets/photo2.jpg" alt="Memory 2" class="polaroid-img">
+          <div class="polaroid-caption" id="cap2">At The Peakest Point Snowflakes Around ❄️</div>
+        </div>
+        <div class="polaroid-card" style="--rot: -1.5deg;">
+          <img src="assets/photo3.jpg" alt="Memory 3" class="polaroid-img">
+          <div class="polaroid-caption" id="cap3">Last Day At Beautiful Campus 🏫</div>
+        </div>
+      </div>
+
+      <!-- Friendship Stats Counter Grid -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-number" id="statYears">5+</div>
+          <div class="stat-title" id="statYearsLbl">Years of Friendship</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="statCalls">4,999+</div>
+          <div class="stat-title" id="statCallsLbl">Calls</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="statJokes">999+</div>
+          <div class="stat-title" id="statJokesLbl">Inside Jokes</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="statChaos">100%</div>
+          <div class="stat-title" id="statChaosLbl">Pure Chaos Level</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: Emergency DO NOT PRESS Button -->
+    <section class="chapter-section" id="emergencySection">
+      <div class="section-badge" id="ch2Badge">Chapter 2</div>
+      <h2 class="section-title" id="ch2Title">🚨 DO NOT PRESS THIS BUTTON!</h2>
+      <p class="section-subtitle" id="ch2Sub">
+        Seriously... It triggers an immediate high-priority Best-Friend Emergency Siren!
+      </p>
+
+      <div class="emergency-container">
+        <div class="hazard-stripes"></div>
+
+        <div class="emergency-btn-wrapper">
+          <button id="emergencyBtn" class="emergency-btn">
+            <i class="fa-solid fa-triangle-exclamation" style="font-size: 2.2rem;"></i>
+            <span>DO NOT PRESS</span>
+          </button>
+        </div>
+
+        <!-- Emergency Demands Container -->
+        <div class="demands-list" id="demandsList" style="display: none;">
+          <div class="demand-card">
+            <i class="fa-solid fa-mug-hot"></i>
+            <span id="demand1">Demand #1: You are legally required to treat me to lunch this week!</span>
+          </div>
+          <div class="demand-card">
+            <i class="fa-solid fa-comments"></i>
+            <span id="demand2">Demand #2: Texts must be replied to within 180 seconds or face double gossip
+              penalty!</span>
+          </div>
+          <div class="demand-card">
+            <i class="fa-solid fa-plane"></i>
+            <span id="demand3">Demand #3: We must plan our next trip immediately!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: Memory Swipe Deck (Keep vs Delete) -->
+    <section class="chapter-section" id="swipeSection">
+      <div class="section-badge" id="ch3Badge">Chapter 3</div>
+      <h2 class="section-title" id="ch3Title">🎴 Keep or Delete Memory Deck</h2>
+      <p class="section-subtitle" id="ch3Sub">
+        Swipe Right to save in Core Memories, or Swipe Left to attempt deleting (spoiler: deleting is impossible!).
+      </p>
+
+      <div class="swipe-deck-container">
+        <div class="swipe-deck" id="swipeDeck">
+          <!-- Dynamically populated card stack -->
+        </div>
+
+        <div class="swipe-controls">
+          <button id="swipeLeftBtn" class="swipe-btn btn-dislike" title="Attempt Delete">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <button id="swipeRightBtn" class="swipe-btn btn-like" title="Keep Forever">
+            <i class="fa-solid fa-
+            "></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: Sealed Handwritten Letter -->
+    <section class="chapter-section" id="letterSection">
+      <div class="section-badge" id="ch4Badge">Chapter 4</div>
+      <h2 class="section-title" id="ch4Title">💌 A Private Letter For You</h2>
+      <p class="section-subtitle" id="ch4Sub">
+        Tap to tear open the wax seal and read your handwritten Friendship Day letter...
+      </p>
+
+      <div class="letter-wrapper">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" id="waxSeal">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+        </div>
+
+        <!-- Unfolded Letter Paper -->
+        <div class="letter-paper" id="letterPaper">
+          <p id="letterBody">
+            "Dear Bestie,<br><br>
+            Having you in my life has been one of the greatest blessings ever! From our endless random talks to our
+            chaotic plans, every single memory with you holds a special place in my heart. Thank you for always sticking
+            by me, supporting me, and keeping up with my craziness.<br><br>
+            Happy Friendship Day! Here’s to a lifetime of more memories, laughs, and adventures together! 🥂💖"
+          </p>
+          <div class="letter-signature" id="letterSig">— Yours Forever, Bestie 💖</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: Friendship Renewal Agreement 2026 -->
+    <section class="chapter-section" id="contractSection">
+      <div class="section-badge" id="ch5Badge">Chapter 5</div>
+      <h2 class="section-title" id="ch5Title">📜 Friendship Renewal Agreement 2026</h2>
+      <p class="section-subtitle" id="ch5Sub">
+        Sign below to officially renew our friendship contract for another 365 days of glory!
+      </p>
+
+      <div class="certificate-card" id="certificateCard">
+        <h3 class="cert-header" id="certHeaderTitle">CERTIFICATE OF ETERNAL FRIENDSHIP</h3>
+        <div class="cert-sub" id="certSubText">Official Renewal Contract • 2026-2027</div>
+
+        <div class="cert-clauses">
+          <div class="cert-clause">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span id="clause1">Clause 1: All shared secrets remain strictly confidential under threat of lifetime
+              blackmail.</span>
+          </div>
+          <div class="cert-clause">
+            <i class="fa-solid fa-utensils"></i>
+            <span id="clause2">Clause 2: Food sharing is mandatory. What is yours is ours, what is mine is also
+              ours.</span>
+          </div>
+          <div class="cert-clause">
+            <i class="fa-solid fa-face-laugh-squint"></i>
+            <span id="clause3">Clause 3: Laughing together at all times is just as important as sharing sadness.</span>
+          </div>
+        </div>
+
+        <!-- Signature Pad -->
+        <div class="signature-section">
+          <div class="signature-label" id="sigLabel">Sign Your Name Below (Mouse / Touch):</div>
+          <canvas id="signatureCanvas" width="300" height="110"></canvas>
+          <div class="sig-actions">
+            <button id="clearSigBtn" class="btn-sig-clear">Clear Signature</button>
+          </div>
+        </div>
+
+        <button id="stampCertBtn" class="cert-stamp-btn">
+          <i class="fa-solid fa-stamp"></i> <span id="stampLabel">STAMP & RENEW AGREEMENT</span>
+        </button>
+      </div>
+
+      <!-- Action Buttons After Signing -->
+      <div id="signedActions" style="display: none; margin-top: 24px; text-align: center;">
+        <button id="downloadCertBtn" class="cta-button"
+          style="background: linear-gradient(135deg, var(--accent-gold), #e67e22);">
+          <i class="fa-solid fa-download"></i> <span id="dlCertLabel">Download Official Certificate PNG</span>
+        </button>
+        <button id="shareWhatsappBtn" class="cta-button" style="background: #25D366; margin-left: 10px;">
+          <i class="fa-brands fa-whatsapp"></i> <span id="waShareLabel">Send Proof to Bestie</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CREATOR STUDIO MODAL -->
+  <div id="creatorModal" class="modal-overlay">
+    <div class="modal-content">
+      <button id="closeCreatorBtn" class="modal-close-btn">&times;</button>
+      <h2 style="font-family: var(--font-display); color: var(--accent-gold); margin-bottom: 8px;">
+        ✨ Create Your Custom Friendship Card Link
+      </h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px;">
+        Fill in your names and letter - we will generate your custom shareable link instantly!
+      </p>
+
+      <form id="creatorForm" onsubmit="return false;">
+        <div class="form-group">
+          <label class="form-label">Your Name (Sender)</label>
+          <input type="text" id="inputSender" class="form-input" placeholder="e.g. Alex" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Your Bestie's Name (Recipient)</label>
+          <input type="text" id="inputRecipient" class="form-input" placeholder="e.g. Sam" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Years of Friendship</label>
+          <input type="number" id="inputYears" class="form-input" value="5" min="1" max="50">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Friendship Vibe</label>
+          <select id="inputVibe" class="form-select">
+            <option value="✨ A Bond That Never Breaks.">✨ A Bond That Never Breaks.</option>
+            <option value="👑 Chaos Gossip Royalty">👑 Chaos Gossip Royalty</option>
+            <option value="🌙 Late Night Thinkers">🌙 Late Night Thinkers</option>
+            <option value="🔥 Soul Tribe Besties">🔥 Soul Tribe Besties</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Personal Handwritten Letter</label>
+          <textarea id="inputLetter" class="form-textarea" rows="4"
+            placeholder="Write something sweet or funny for your friend..."></textarea>
+        </div>
+
+        <button id="generateLinkBtn" class="cta-button" style="width: 100%; justify-content: center; margin-top: 10px;">
+          <i class="fa-solid fa-link"></i> Generate & Copy Surprise Link
+        </button>
+
+        <!-- Share Output Container -->
+        <div id="shareResultBox" class="share-link-box" style="display: none;">
+          <input type="text" id="generatedUrlInput" class="share-input" readonly>
+          <button id="copyUrlBtn" class="nav-btn btn-accent">Copy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Message -->
+  <div id="toastMsg" class="toast-msg">Link Copied to Clipboard! 🚀</div>
+
+  <!-- Audio Synthesizer Script -->
+  <script src="audio.js"></script>
+  <!-- Main Application Logic -->
+  <script src="app.js"></script>
+
+</body>
+
+</html>
