@@ -575,31 +575,38 @@ html, body {
 }
 
 .swipe-btn {
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   border: none;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-  transition: transform 0.2s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease;
 }
 
 .swipe-btn:hover {
-  transform: scale(1.1);
+  transform: scale(1.12);
 }
 
 .swipe-btn.btn-dislike {
-  background: #ff4757;
+  background: linear-gradient(135deg, #ff4757, #d63031);
   color: #fff;
+  box-shadow: 0 8px 20px rgba(255, 71, 87, 0.4);
 }
 
 .swipe-btn.btn-like {
-  background: #2ed573;
+  background: linear-gradient(135deg, #2ed573, #26af5f);
   color: #fff;
+  box-shadow: 0 8px 20px rgba(46, 213, 115, 0.45);
+}
+
+.swipe-btn.btn-like i {
+  font-weight: 900;
+  font-size: 1.8rem;
 }
 
 /* Chapter 4: Sealed Letter */
