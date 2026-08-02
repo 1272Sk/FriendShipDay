@@ -72,6 +72,8 @@ let appData = {
   sender: "Sai Krishna",
   recipient: "Vasavi",
   years: 5,
+  calls: "4,999+",
+  jokes: "999+",
   vibe: "✨ A Bond That Never Breaks.",
   letter: "Having you in my life has been one of the greatest blessings ever! From our endless random talks to our chaotic plans, every single memory with you holds a special place in my heart. Thank you for always sticking by me, supporting me, and keeping up with my craziness. Happy Friendship Day!",
   photos: [
@@ -219,6 +221,12 @@ function renderUi() {
   document.getElementById("heroNamesHeading").innerText = `${appData.sender} & ${appData.recipient}`;
   document.getElementById("heroVibePill").innerText = appData.vibe;
   document.getElementById("statYears").innerText = `${appData.years}+`;
+
+  const statCalls = document.getElementById("statCalls");
+  if (statCalls) statCalls.innerText = appData.calls || "4,999+";
+
+  const statJokes = document.getElementById("statJokes");
+  if (statJokes) statJokes.innerText = appData.jokes || "999+";
 
   const letterBody = document.getElementById("letterBody");
   letterBody.innerHTML = `"Dear ${appData.recipient},<br><br>${appData.letter.replace(/\n/g, '<br>')}<br><br>Happy Friendship Day!"`;
@@ -634,6 +642,13 @@ function attachEventListeners() {
       document.getElementById("inputSender").value = appData.sender || "";
       document.getElementById("inputRecipient").value = appData.recipient || "";
       document.getElementById("inputYears").value = appData.years || 5;
+
+      const inputCalls = document.getElementById("inputCalls");
+      if (inputCalls) inputCalls.value = appData.calls || "4,999+";
+
+      const inputJokes = document.getElementById("inputJokes");
+      if (inputJokes) inputJokes.value = appData.jokes || "999+";
+
       document.getElementById("inputVibe").value = appData.vibe || "✨ Unbreakable Crime Partners";
       document.getElementById("inputLetter").value = appData.letter || "";
 
@@ -702,6 +717,8 @@ function attachEventListeners() {
       const sender = document.getElementById("inputSender").value.trim() || "Alex";
       const recipient = document.getElementById("inputRecipient").value.trim() || "Sam";
       const years = parseInt(document.getElementById("inputYears").value || 5, 10);
+      const calls = document.getElementById("inputCalls") ? document.getElementById("inputCalls").value.trim() || "4,999+" : "4,999+";
+      const jokes = document.getElementById("inputJokes") ? document.getElementById("inputJokes").value.trim() || "999+" : "999+";
       const vibe = document.getElementById("inputVibe").value;
       const letter = document.getElementById("inputLetter").value.trim() || "Happy Friendship Day!";
 
@@ -767,13 +784,13 @@ function attachEventListeners() {
       ];
 
       // Update global app state
-      appData = { sender, recipient, years, vibe, letter, photos, demands, cards, clauses };
+      appData = { sender, recipient, years, calls, jokes, vibe, letter, photos, demands, cards, clauses };
 
       // Re-render UI & Deck
       renderUi();
       initSwipeDeck();
 
-      const customData = { sender, recipient, years, vibe, letter, photos, demands, cards, clauses };
+      const customData = { sender, recipient, years, calls, jokes, vibe, letter, photos, demands, cards, clauses };
 
       // Safely encode Base64 and URL encode
       const rawBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(customData))));
