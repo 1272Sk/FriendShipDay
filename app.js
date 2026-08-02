@@ -97,8 +97,8 @@ let appData = {
   ]
 };
 
-// Helper to compress uploaded image files to ultra-lightweight Data URLs
-function compressImageFile(file, maxDim = 140, quality = 0.4) {
+// Helper to compress uploaded image files to crisp, high-resolution Data URLs
+function compressImageFile(file, maxDim = 500, quality = 0.80) {
   return new Promise((resolve) => {
     if (!file) return resolve(null);
     const reader = new FileReader();
@@ -122,6 +122,8 @@ function compressImageFile(file, maxDim = 140, quality = 0.4) {
         canvas.width = width;
         canvas.height = height;
         const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
         ctx.drawImage(img, 0, 0, width, height);
         resolve(canvas.toDataURL("image/jpeg", quality));
       };
