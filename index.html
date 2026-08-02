@@ -297,7 +297,7 @@
   <!-- CREATOR STUDIO MODAL -->
   <div id="creatorModal" class="modal-overlay">
     <div class="modal-content">
-      <button id="closeCreatorBtn" class="modal-close-btn">&times;</button>
+      <button id="closeCreatorBtn" type="button" class="modal-close-btn">&times;</button>
       <h2 style="font-family: var(--font-display); color: var(--accent-gold); margin-bottom: 8px;">
         ✨ Create Your Custom Friendship Card Link
       </h2>
@@ -308,12 +308,12 @@
       <form id="creatorForm" onsubmit="return false;">
         <div class="form-group">
           <label class="form-label">Your Name (Sender)</label>
-          <input type="text" id="inputSender" class="form-input" placeholder="e.g. Alex" required>
+          <input type="text" id="inputSender" class="form-input" placeholder="e.g. Alex" value="Alex">
         </div>
 
         <div class="form-group">
           <label class="form-label">Your Bestie's Name (Recipient)</label>
-          <input type="text" id="inputRecipient" class="form-input" placeholder="e.g. Sam" required>
+          <input type="text" id="inputRecipient" class="form-input" placeholder="e.g. Sam" value="Sam">
         </div>
 
         <div class="form-group">
@@ -324,7 +324,7 @@
         <div class="form-group">
           <label class="form-label">Friendship Vibe</label>
           <select id="inputVibe" class="form-select">
-            <option value="✨ A Bond That Never Breaks.">✨ A Bond That Never Breaks.</option>
+            <option value="✨ Unbreakable Crime Partners">✨ Unbreakable Crime Partners</option>
             <option value="👑 Chaos Gossip Royalty">👑 Chaos Gossip Royalty</option>
             <option value="🌙 Late Night Thinkers">🌙 Late Night Thinkers</option>
             <option value="🔥 Soul Tribe Besties">🔥 Soul Tribe Besties</option>
@@ -333,18 +333,20 @@
 
         <div class="form-group">
           <label class="form-label">Personal Handwritten Letter</label>
-          <textarea id="inputLetter" class="form-textarea" rows="4"
-            placeholder="Write something sweet or funny for your friend..."></textarea>
+          <textarea id="inputLetter" class="form-textarea" rows="4" placeholder="Write something sweet or funny for your friend...">Having you in my life has been one of the greatest blessings ever! Happy Friendship Day! 💖</textarea>
         </div>
 
-        <button id="generateLinkBtn" class="cta-button" style="width: 100%; justify-content: center; margin-top: 10px;">
+        <button id="generateLinkBtn" type="button" class="cta-button" style="width: 100%; justify-content: center; margin-top: 10px;">
           <i class="fa-solid fa-link"></i> Generate & Copy Surprise Link
         </button>
 
         <!-- Share Output Container -->
-        <div id="shareResultBox" class="share-link-box" style="display: none;">
+        <div id="shareResultBox" class="share-link-box" style="display: none; margin-top: 16px; flex-wrap: wrap; gap: 10px;">
           <input type="text" id="generatedUrlInput" class="share-input" readonly>
-          <button id="copyUrlBtn" class="nav-btn btn-accent">Copy</button>
+          <button id="copyUrlBtn" type="button" class="nav-btn btn-accent">Copy</button>
+          <button id="creatorWaBtn" type="button" class="nav-btn" style="background: #25D366; border: none; color: white;">
+            <i class="fa-brands fa-whatsapp"></i> Send via WhatsApp
+          </button>
         </div>
       </form>
     </div>

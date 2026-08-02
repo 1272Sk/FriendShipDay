@@ -426,11 +426,35 @@ function attachEventListeners() {
 
   // Creator Studio Modal Controls
   const creatorModal = document.getElementById("creatorModal");
-  document.getElementById("openCreatorBtn").addEventListener("click", () => {
-    creatorModal.classList.add("active");
+  const openCreatorBtn = document.getElementById("openCreatorBtn");
+  const closeCreatorBtn = document.getElementById("closeCreatorBtn");
+
+  if (openCreatorBtn) {
+    openCreatorBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      creatorModal.classList.add("active");
+      if (window.soundEngine) window.soundEngine.playClick();
+    });
+  }
+
+  if (closeCreatorBtn) {
+    closeCreatorBtn.addEventListener("click", () => {
+      creatorModal.classList.remove("active");
+    });
+  }
+
+  // Close modal when clicking dark backdrop overlay
+  creatorModal.addEventListener("click", (e) => {
+    if (e.target === creatorModal) {
+      creatorModal.classList.remove("active");
+    }
   });
-  document.getElementById("closeCreatorBtn").addEventListener("click", () => {
-    creatorModal.classList.remove("active");
+
+  // Close modal on Escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && creatorModal.classList.contains("active")) {
+      creatorModal.classList.remove("active");
+    }
   });
 
   // Generate Link Button in Creator Studio
@@ -441,6 +465,14 @@ function attachEventListeners() {
     const vibe = document.getElementById("inputVibe").value;
     const letter = document.getElementById("inputLetter").value.trim() || "Thank you for being the most amazing best friend ever! Happy Friendship Day!";
 
+    appData.sender = sender;
+    appData.recipient = recipient;
+    appData.years = parseInt(years, 10);
+    appData.vibe = vibe;
+    appData.letter = letter;
+
+    renderUi(); // Update live cards immediately
+
     const customData = { sender, recipient, years, vibe, letter, cards: appData.cards };
     const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(customData))));
 
@@ -449,16 +481,30 @@ function attachEventListeners() {
     document.getElementById("generatedUrlInput").value = fullUrl;
     document.getElementById("shareResultBox").style.display = "flex";
 
-    navigator.clipboard.writeText(fullUrl);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(fullUrl).catch(() => {});
+    }
+    if (window.soundEngine) window.soundEngine.playConfetti();
     showToast("Surprise Link Generated & Copied! 🚀");
   });
 
   document.getElementById("copyUrlBtn").addEventListener("click", () => {
     const urlInput = document.getElementById("generatedUrlInput");
     urlInput.select();
-    navigator.clipboard.writeText(urlInput.value);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(urlInput.value).catch(() => {});
+    }
     showToast("Copied to Clipboard! 📋");
   });
+
+  const creatorWaBtn = document.getElementById("creatorWaBtn");
+  if (creatorWaBtn) {
+    creatorWaBtn.addEventListener("click", () => {
+      const urlInput = document.getElementById("generatedUrlInput").value;
+      const text = encodeURIComponent(`Hey ${appData.recipient}! I made a tiny place on the internet just for you for Friendship Day 💖 Tap here to open your surprise: ${urlInput}`);
+      window.open(`https://api.whatsapp.com/send?text=${text}`, "_blank");
+    });
+  }
 }
 
 // Generate High-Res PNG Certificate Download
