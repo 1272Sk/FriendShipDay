@@ -190,6 +190,30 @@ function parseUrlData() {
   }
 }
 
+// Helper to transform Google Drive / Dropbox web links into direct embeddable image URLs
+function processImageUrl(url) {
+  if (!url || typeof url !== "string") return url;
+  let str = url.trim();
+  if (!str) return str;
+
+  // 1. Handle Google Drive & Google Docs links
+  if (str.includes("drive.google.com") || str.includes("docs.google.com") || str.includes("googleusercontent.com")) {
+    const fileIdMatch = str.match(/\/d\/([a-zA-Z0-9_-]+)/) || str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (fileIdMatch && fileIdMatch[1]) {
+      const fileId = fileIdMatch[1];
+      // Google Drive direct thumbnail CDN URL (sz=w1000 serves high-res direct image)
+      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
+    }
+  }
+
+  // 2. Handle Dropbox links
+  if (str.includes("dropbox.com")) {
+    return str.replace("www.dropbox.com", "dl.dropboxusercontent.com").replace("?dl=0", "").replace("&dl=0", "");
+  }
+
+  return str;
+}
+
 // Render UI Elements based on appData
 function renderUi() {
   document.getElementById("heroNamesHeading").innerText = `${appData.sender} & ${appData.recipient}`;
@@ -209,9 +233,9 @@ function renderUi() {
     const p2 = document.getElementById("photoImg2");
     const p3 = document.getElementById("photoImg3");
 
-    if (p1) p1.src = appData.photos[0].src;
-    if (p2) p2.src = appData.photos[1].src;
-    if (p3) p3.src = appData.photos[2].src;
+    if (p1) p1.src = processImageUrl(appData.photos[0].src);
+    if (p2) p2.src = processImageUrl(appData.photos[1].src);
+    if (p3) p3.src = processImageUrl(appData.photos[2].src);
 
     const cap1 = document.getElementById("cap1");
     const cap2 = document.getElementById("cap2");
@@ -690,9 +714,9 @@ function attachEventListeners() {
       const p2Comp = await compressImageFile(p2File);
       const p3Comp = await compressImageFile(p3File);
 
-      const p1Url = document.getElementById("inputPhoto1Url").value.trim();
-      const p2Url = document.getElementById("inputPhoto2Url").value.trim();
-      const p3Url = document.getElementById("inputPhoto3Url").value.trim();
+      const p1Url = processImageUrl(document.getElementById("inputPhoto1Url").value.trim());
+      const p2Url = processImageUrl(document.getElementById("inputPhoto2Url").value.trim());
+      const p3Url = processImageUrl(document.getElementById("inputPhoto3Url").value.trim());
 
       const photo1Src = p1Comp || p1Url || (appData.photos && appData.photos[0] ? appData.photos[0].src : "assets/photo1.jpg");
       const photo2Src = p2Comp || p2Url || (appData.photos && appData.photos[1] ? appData.photos[1].src : "assets/photo2.jpg");
