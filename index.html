@@ -28,6 +28,11 @@
 
   <!-- Application Stylesheet -->
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Preload Gallery Photos for Simultaneous Load -->
+  <link rel="preload" as="image" href="assets/photo1.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/photo2.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/photo3.jpg" fetchpriority="high">
 </head>
 
 <body>
@@ -111,15 +116,15 @@
       <!-- Polaroid Memory Gallery -->
       <div class="polaroid-gallery" id="polaroidGallery">
         <div class="polaroid-card" style="--rot: -2deg;">
-          <img src="assets/photo1.jpg" alt="Memory 1" class="polaroid-img">
+          <img src="assets/photo1.jpg" alt="Memory 1" class="polaroid-img" loading="eager" fetchpriority="high" decoding="async">
           <div class="polaroid-caption" id="cap1">First Concert Together 🎤</div>
         </div>
         <div class="polaroid-card" style="--rot: 3deg;">
-          <img src="assets/photo2.jpg" alt="Memory 2" class="polaroid-img">
+          <img src="assets/photo2.jpg" alt="Memory 2" class="polaroid-img" loading="eager" fetchpriority="high" decoding="async">
           <div class="polaroid-caption" id="cap2">At The Peakest Point Snowflakes Around ❄️</div>
         </div>
         <div class="polaroid-card" style="--rot: -1.5deg;">
-          <img src="assets/photo3.jpg" alt="Memory 3" class="polaroid-img">
+          <img src="assets/photo3.jpg" alt="Memory 3" class="polaroid-img" loading="eager" fetchpriority="high" decoding="async">
           <div class="polaroid-caption" id="cap3">Last Day At Beautiful Campus 🏫</div>
         </div>
       </div>
