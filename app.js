@@ -200,7 +200,7 @@ function initCountdown() {
   setInterval(update, 1000);
 }
 
-// Tinder-style Swipe Deck Logic
+// Tinder-style Swipe Deck Logic with Touch & Pointer Drag Physics
 let currentCardIndex = 0;
 function initSwipeDeck() {
   const deck = document.getElementById("swipeDeck");
@@ -227,8 +227,51 @@ function initSwipeDeck() {
       </div>
     `;
 
+    // Only attach drag handler to top card
+    if (idx === 0) attachDragHandler(cardEl);
+
     deck.appendChild(cardEl);
   });
+}
+
+function attachDragHandler(cardEl) {
+  let isDragging = false;
+  let startX = 0;
+  let currentX = 0;
+
+  function onStart(e) {
+    isDragging = true;
+    startX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+    cardEl.style.transition = "none";
+  }
+
+  function onMove(e) {
+    if (!isDragging) return;
+    currentX = (e.clientX || (e.touches && e.touches[0].clientX) || 0) - startX;
+    const rotate = currentX * 0.08;
+    cardEl.style.transform = `translateX(${currentX}px) rotate(${rotate}deg)`;
+  }
+
+  function onEnd() {
+    if (!isDragging) return;
+    isDragging = false;
+    cardEl.style.transition = "transform 0.3s ease, opacity 0.3s ease";
+    if (currentX > 80) {
+      handleSwipe('right');
+    } else if (currentX < -80) {
+      handleSwipe('left');
+    } else {
+      cardEl.style.transform = "translateX(0) rotate(0deg)";
+    }
+  }
+
+  cardEl.addEventListener("mousedown", onStart);
+  window.addEventListener("mousemove", onMove);
+  window.addEventListener("mouseup", onEnd);
+
+  cardEl.addEventListener("touchstart", onStart, { passive: true });
+  window.addEventListener("touchmove", onMove, { passive: true });
+  window.addEventListener("touchend", onEnd);
 }
 
 function handleSwipe(direction) {
@@ -256,15 +299,16 @@ function handleSwipe(direction) {
 
   setTimeout(() => {
     topCard.remove();
-    // Rescale remaining cards
+    // Rescale remaining cards & attach drag to new top card
     const remaining = deck.getElementsByClassName("swipe-card");
     Array.from(remaining).forEach((c, idx) => {
       c.style.transform = `scale(${1 - idx * 0.04}) translateY(${idx * 10}px)`;
+      if (idx === 0) attachDragHandler(c);
     });
     if (remaining.length === 0) {
       deck.innerHTML = `
         <div style="text-align: center; color: var(--accent-gold); padding-top: 100px;">
-          <i class="fa-solid fa-circle-check" style="font-size: 3rem; margin-bottom: 12px;"></i>
+          <i class="fa-solid fa-circle-check" style="font-size: 3.2rem; margin-bottom: 12px;"></i>
           <h3>All Memories Archived Forever! 💖</h3>
         </div>
       `;
@@ -272,23 +316,30 @@ function handleSwipe(direction) {
   }, 300);
 }
 
-// Canvas Signature Pad Logic
+// Canvas Signature Pad Logic with High-DPI Retina Support
 let sigCanvas, sigCtx, isDrawing = false;
 function initSignaturePad() {
   sigCanvas = document.getElementById("signatureCanvas");
   sigCtx = sigCanvas.getContext("2d");
+
+  // Handle High-DPI Crisp Rendering on iPhone / Android / Retina
+  const dpr = window.devicePixelRatio || 1;
+  const rect = sigCanvas.getBoundingClientRect();
+  sigCanvas.width = (rect.width || 300) * dpr;
+  sigCanvas.height = (rect.height || 110) * dpr;
+  sigCtx.scale(dpr, dpr);
 
   sigCtx.strokeStyle = "#8b0000";
   sigCtx.lineWidth = 3;
   sigCtx.lineCap = "round";
 
   function getPos(e) {
-    const rect = sigCanvas.getBoundingClientRect();
+    const r = sigCanvas.getBoundingClientRect();
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
     return {
-      x: clientX - rect.left,
-      y: clientY - rect.top
+      x: clientX - r.left,
+      y: clientY - r.top
     };
   }
 
@@ -309,22 +360,20 @@ function initSignaturePad() {
   sigCanvas.addEventListener("mouseup", () => isDrawing = false);
   sigCanvas.addEventListener("mouseleave", () => isDrawing = false);
 
-  // Touch Events
+  // Touch Events for iOS & Android
   sigCanvas.addEventListener("touchstart", (e) => {
-    e.preventDefault();
     isDrawing = true;
     const pos = getPos(e);
     sigCtx.beginPath();
     sigCtx.moveTo(pos.x, pos.y);
-  });
+  }, { passive: true });
 
   sigCanvas.addEventListener("touchmove", (e) => {
-    e.preventDefault();
     if (!isDrawing) return;
     const pos = getPos(e);
     sigCtx.lineTo(pos.x, pos.y);
     sigCtx.stroke();
-  });
+  }, { passive: true });
 
   sigCanvas.addEventListener("touchend", () => isDrawing = false);
 }

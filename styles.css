@@ -914,16 +914,53 @@ html, body {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Responsive Breakpoints */
+/* Responsive Breakpoints & Mobile Optimization */
+button, input, select, textarea {
+  touch-action: manipulation;
+}
+
+#signatureCanvas {
+  max-width: 100%;
+  touch-action: none;
+}
+
 @media (max-width: 600px) {
+  .top-navbar {
+    width: 96%;
+    padding: 8px 12px;
+    top: max(8px, env(safe-area-inset-top));
+  }
+
+  .nav-brand {
+    font-size: 1rem;
+  }
+
+  .nav-controls {
+    gap: 6px;
+  }
+
+  .nav-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .lang-select {
+    padding: 6px 8px;
+    font-size: 0.78rem;
+  }
+
   .app-container {
-    padding: 85px 14px 60px;
-    gap: 40px;
+    padding: max(75px, calc(env(safe-area-inset-top) + 65px)) 12px max(40px, env(safe-area-inset-bottom));
+    gap: 36px;
   }
 
   .chapter-section {
-    padding: 28px 18px;
+    padding: 24px 14px;
     border-radius: 20px;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
   }
 
   .polaroid-gallery {
@@ -931,21 +968,26 @@ html, body {
   }
 
   .countdown-grid {
-    gap: 8px;
+    gap: 6px;
   }
 
   .countdown-box {
-    min-width: 60px;
-    padding: 10px 12px;
+    min-width: 55px;
+    padding: 8px 10px;
   }
 
   .countdown-number {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
   }
 
   .emergency-btn {
     width: 140px;
     height: 140px;
     font-size: 1rem;
+  }
+
+  .swipe-deck {
+    width: min(290px, 86vw);
+    height: 310px;
   }
 }
