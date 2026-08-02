@@ -844,6 +844,30 @@ html, body {
   cursor: pointer;
 }
 
+.form-section-title {
+  font-family: var(--font-fun);
+  color: var(--accent-gold);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 24px 0 12px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 192, 72, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-group-sub {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .form-group {
   margin-bottom: 20px;
   display: flex;

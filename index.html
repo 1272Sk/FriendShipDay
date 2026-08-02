@@ -116,15 +116,15 @@
       <!-- Polaroid Memory Gallery -->
       <div class="polaroid-gallery" id="polaroidGallery">
         <div class="polaroid-card" style="--rot: -2deg;">
-          <img src="assets/photo1.jpg" alt="Memory 1" class="polaroid-img" loading="eager" fetchpriority="high" decoding="async">
+          <img src="assets/photo1.jpg" id="photoImg1" alt="Memory 1" class="polaroid-img" loading="eager" fetchpriority="high" decoding="async">
           <div class="polaroid-caption" id="cap1">First Concert Together 🎤</div>
         </div>
         <div class="polaroid-card" style="--rot: 3deg;">
-          <img src="assets/photo2.jpg" alt="Memory 2" class="polaroid-img" loading="eager" fetchpriority="high" decoding="async">
+          <img src="assets/photo2.jpg" id="photoImg2" alt="Memory 2" class="polaroid-img" loading="eager" fetchpriority="high" decoding="async">
           <div class="polaroid-caption" id="cap2">At The Peakest Point Snowflakes Around ❄️</div>
         </div>
         <div class="polaroid-card" style="--rot: -1.5deg;">
-          <img src="assets/photo3.jpg" alt="Memory 3" class="polaroid-img" loading="eager" fetchpriority="high" decoding="async">
+          <img src="assets/photo3.jpg" id="photoImg3" alt="Memory 3" class="polaroid-img" loading="eager" fetchpriority="high" decoding="async">
           <div class="polaroid-caption" id="cap3">Last Day At Beautiful Campus 🏫</div>
         </div>
       </div>
@@ -310,6 +310,8 @@
       </p>
 
       <form id="creatorForm" onsubmit="return false;">
+        <!-- BASIC INFO -->
+        <div class="form-section-title"><i class="fa-solid fa-user"></i> Basic Info</div>
         <div class="form-group">
           <label class="form-label">Your Name (Sender)</label>
           <input type="text" id="inputSender" class="form-input" placeholder="e.g. Alex" value="Alex">
@@ -335,9 +337,101 @@
           </select>
         </div>
 
+        <!-- 3 PHOTOS & CAPTIONS -->
+        <div class="form-section-title"><i class="fa-solid fa-images"></i> 3 Photos & Captions</div>
+        
+        <div class="form-group-sub">
+          <label class="form-label">Photo 1 (Upload Image or Enter URL)</label>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="file" id="inputPhoto1File" accept="image/*" class="form-input" style="flex: 1; padding: 8px;">
+            <input type="text" id="inputPhoto1Url" class="form-input" placeholder="Photo 1 Image URL (optional)" style="flex: 1;">
+          </div>
+          <input type="text" id="inputCap1" class="form-input" placeholder="Caption 1" value="First Concert Together 🎤" style="margin-top: 6px;">
+        </div>
+
+        <div class="form-group-sub">
+          <label class="form-label">Photo 2 (Upload Image or Enter URL)</label>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="file" id="inputPhoto2File" accept="image/*" class="form-input" style="flex: 1; padding: 8px;">
+            <input type="text" id="inputPhoto2Url" class="form-input" placeholder="Photo 2 Image URL (optional)" style="flex: 1;">
+          </div>
+          <input type="text" id="inputCap2" class="form-input" placeholder="Caption 2" value="At The Peakest Point Snowflakes Around ❄️" style="margin-top: 6px;">
+        </div>
+
+        <div class="form-group-sub">
+          <label class="form-label">Photo 3 (Upload Image or Enter URL)</label>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="file" id="inputPhoto3File" accept="image/*" class="form-input" style="flex: 1; padding: 8px;">
+            <input type="text" id="inputPhoto3Url" class="form-input" placeholder="Photo 3 Image URL (optional)" style="flex: 1;">
+          </div>
+          <input type="text" id="inputCap3" class="form-input" placeholder="Caption 3" value="Last Day At Beautiful Campus 🏫" style="margin-top: 6px;">
+        </div>
+
+        <!-- 3 EMERGENCY DEMANDS -->
+        <div class="form-section-title"><i class="fa-solid fa-triangle-exclamation"></i> 3 Emergency Siren Demands</div>
         <div class="form-group">
-          <label class="form-label">Personal Handwritten Letter</label>
-          <textarea id="inputLetter" class="form-textarea" rows="4" placeholder="Write something sweet or funny for your friend...">Having you in my life has been one of the greatest blessings ever! Happy Friendship Day! 💖</textarea>
+          <label class="form-label">Demand #1</label>
+          <input type="text" id="inputDemand1" class="form-input" value="Demand #1: You are legally required to treat me to lunch this week! ☕">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Demand #2</label>
+          <input type="text" id="inputDemand2" class="form-input" value="Demand #2: Texts must be replied to within 180 seconds or face double gossip penalty! 💬">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Demand #3</label>
+          <input type="text" id="inputDemand3" class="form-input" value="Demand #3: We must plan our next trip immediately! 🚗">
+        </div>
+
+        <!-- 4 MEMORY CARDS -->
+        <div class="form-section-title"><i class="fa-solid fa-layer-group"></i> 4 Swipeable Memory Cards</div>
+        <div class="form-group-sub">
+          <label class="form-label">Memory Card #1</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="inputMem1Emoji" class="form-input" style="width: 60px; text-align: center;" value="🚗">
+            <input type="text" id="inputMem1Text" class="form-input" style="flex: 1;" value="Remember our first late night drive in car together?">
+          </div>
+        </div>
+        <div class="form-group-sub">
+          <label class="form-label">Memory Card #2</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="inputMem2Emoji" class="form-input" style="width: 60px; text-align: center;" value="🚄">
+            <input type="text" id="inputMem2Text" class="form-input" style="flex: 1;" value="Remember our first longest train journey together?">
+          </div>
+        </div>
+        <div class="form-group-sub">
+          <label class="form-label">Memory Card #3</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="inputMem3Emoji" class="form-input" style="width: 60px; text-align: center;" value="🍕">
+            <input type="text" id="inputMem3Text" class="form-input" style="flex: 1;" value="Remember our first lunch and dancing in blue box club?">
+          </div>
+        </div>
+        <div class="form-group-sub">
+          <label class="form-label">Memory Card #4</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="inputMem4Emoji" class="form-input" style="width: 60px; text-align: center;" value="✈️">
+            <input type="text" id="inputMem4Text" class="form-input" style="flex: 1;" value="Remember our first flight together?">
+          </div>
+        </div>
+
+        <!-- HANDWRITTEN LETTER -->
+        <div class="form-section-title"><i class="fa-solid fa-envelope-open-text"></i> Personal Handwritten Letter</div>
+        <div class="form-group">
+          <textarea id="inputLetter" class="form-textarea" rows="4" placeholder="Write something sweet or funny for your friend...">Having you in my life has been one of the greatest blessings ever! From our endless random talks to our chaotic plans, every single memory with you holds a special place in my heart. Thank you for always sticking by me, supporting me, and keeping up with my craziness. Happy Friendship Day!</textarea>
+        </div>
+
+        <!-- 3 CONTRACT CLAUSES -->
+        <div class="form-section-title"><i class="fa-solid fa-file-contract"></i> 3 Agreement Contract Clauses</div>
+        <div class="form-group">
+          <label class="form-label">Clause #1</label>
+          <input type="text" id="inputClause1" class="form-input" value="Clause 1: All shared secrets remain strictly confidential under threat of lifetime blackmail.">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Clause #2</label>
+          <input type="text" id="inputClause2" class="form-input" value="Clause 2: Food sharing is mandatory. What is yours is ours, what is mine is also ours.">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Clause #3</label>
+          <input type="text" id="inputClause3" class="form-input" value="Clause 3: Laughing together at all times is just as important as sharing sadness.">
         </div>
 
         <button id="generateLinkBtn" type="button" class="cta-button" style="width: 100%; justify-content: center; margin-top: 10px;">
